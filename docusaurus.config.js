@@ -164,7 +164,7 @@ module.exports = async function createConfig() {
           {title: 'Project', items: [
             {label: 'GitHub', href: 'https://github.com/dreitier/backmon'},
             {label: 'Docker Hub', href: 'https://hub.docker.com/r/dreitier/backmon'},
-            {label: 'Helm charts', href: 'https://dreitier.github.io/helm-charts/'},
+            {label: 'Helm charts', href: 'https://github.com/dreitier/helm-charts/tree/main/charts/backmon'},
           ]},
           {title: 'dreitier', items: [
             {label: 'Website', href: 'https://dreitier.com'},
