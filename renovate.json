@@ -3,7 +3,8 @@
   "description": "backmon-docs: npm packages of the Docusaurus site (weekly), GitHub Actions, pre-commit hooks, CI tools.",
   "extends": [
     "github>dreitier/shared-ci-components//renovate/default",
-    "github>dreitier/shared-ci-components//renovate/ci-tooling"
+    "github>dreitier/shared-ci-components//renovate/ci-tooling",
+    "github>dreitier/shared-ci-components//renovate/automerge-patch"
   ],
   "packageRules": [
     {
