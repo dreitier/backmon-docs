@@ -30,5 +30,5 @@ pre-commit install
 | [Deploy to GitHub Pages](.github/workflows/deploy.yaml) | push to `main` | Runs CI and publishes its build to the `gh-pages` branch |
 | [External links](.github/workflows/links.yaml) | weekly | Checks the external links of the documentation ([`lychee.toml`](lychee.toml)) |
 
-Dependabot ([`.github/dependabot.yml`](.github/dependabot.yml)) keeps the npm packages, the GitHub Actions and the
-pre-commit hooks up to date.
+Renovate ([`renovate.json`](renovate.json), run centrally for all dreitier repositories) keeps the npm packages,
+the GitHub Actions and the pre-commit hooks up to date.

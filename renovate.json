@@ -1,0 +1,44 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "backmon-docs: npm packages of the Docusaurus site (weekly), GitHub Actions, pre-commit hooks, CI tools.",
+  "extends": [
+    "github>dreitier/shared-ci-components//renovate/default",
+    "github>dreitier/shared-ci-components//renovate/ci-tooling"
+  ],
+  "packageRules": [
+    {
+      "description": "Packages the site is built with → build(deps), on Mondays",
+      "matchManagers": [
+        "npm"
+      ],
+      "semanticCommitType": "build",
+      "schedule": [
+        "* * * * 1"
+      ]
+    },
+    {
+      "description": "The Docusaurus packages are released together and have to be on the same version",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "@docusaurus/**"
+      ],
+      "groupName": "Docusaurus"
+    },
+    {
+      "description": "Everything else in one pull request, except major versions",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "!@docusaurus/**"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "npm packages"
+    }
+  ]
+}
