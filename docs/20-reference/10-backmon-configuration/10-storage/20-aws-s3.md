@@ -500,3 +500,29 @@ environments:
   Use them, if all environments share the same proxy.
 - `proxy` takes precedence over these environment variables. `NO_PROXY` is not evaluated for an environment with
   `proxy`.
+
+## 6. Use an endpoint with a self-signed certificate
+
+Since *backmon* 6.4.0, each S3 environment accepts an optional `tls_ca_file`. It points to a PEM file with one or more
+CA certificates, which are trusted for the S3 endpoint in addition to the CA certificates of the system. This is the
+way to go for e.g. a MinIO instance with a self-signed certificate or a certificate of an internal CA.
+
+```yaml
+environments:
+  my_minio:
+    s3:
+      endpoint: https://my-minio-endpoint:9000
+      force_path_style: true
+      access_key_id: __${MINIO_ACCESS_KEY}__
+      secret_access_key: __${MINIO_SECRET_KEY}__
+      tls_ca_file: /etc/backmon/minio-ca.pem
+```
+
+- For a self-signed certificate, `tls_ca_file` contains the certificate itself. The certificate must be valid for the
+  host name of `endpoint`.
+- The file is read when the configuration is loaded. A missing file or a file without a PEM encoded certificate is
+  rejected.
+- In Kubernetes, mount the CA certificate from a `Secret` or `ConfigMap` into the *backmon* container and point
+  `tls_ca_file` to the mounted file.
+- `tls_skip_verify: true` disables the certificate verification completely. Use it only if `tls_ca_file` is not an
+  option; *backmon* logs a warning for each environment with `tls_skip_verify`. Both parameters are mutually exclusive.
